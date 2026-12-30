@@ -219,7 +219,13 @@ function pickModel(names) {
   return cand || MODEL_PREF[0];
 }
 
-function apiErrorText(status, body) {
+function unwrapError(body) {
+  if (Array.isArray(body)) return body[0] || {};
+  return body || {};
+}
+
+function apiErrorText(status, rawBody) {
+  const body = unwrapError(rawBody);
   const msg = (body && body.error && body.error.message) || '';
   const reason = body && body.error && body.error.details && body.error.details[0] && body.error.details[0].reason;
   if (status === 400 && /API key not valid|API_KEY_INVALID/i.test(msg + ' ' + reason)) return 'المفتاح مش صحيح. راجع المفتاح من AI Studio وحطه تاني.';
@@ -247,11 +253,12 @@ async function askInteractions(parts, opts = {}) {
   return json;
 }
 
-function makeErr(status, json) {
+function makeErr(status, rawJson) {
+  const json = unwrapError(rawJson);
   const err = new Error(apiErrorText(status, json));
   err.status = status;
-  err.reason = json && json.error && json.error.details && json.error.details[0] && json.error.details[0].reason;
-  err.raw = json && json.error && json.error.message;
+  err.reason = (json.error && json.error.details && json.error.details[0] && json.error.details[0].reason) || '';
+  err.raw = (json.error && json.error.message) || '';
   return err;
 }
 
@@ -644,7 +651,7 @@ async function saveAndTestKey() {
     setTimeout(() => { closeSetup(); toast('جاهز! اسألني أي حاجة 🐾'); }, 700);
   } catch (e) {
     state.key = LS.get('key', '') || '';
-    status.textContent = e.message || 'المفتاح مش شغال. جرّب تاني.';
+    status.textContent = (e.message || 'المفتاح مش شغال. جرّب تاني.') + (e.raw ? ' (' + e.raw + ')' : '');
     status.className = 'setup-status bad';
   }
 }
@@ -661,11 +668,13 @@ $('#skipKeyBtn').addEventListener('click', () => {
 /* ---------------- no-key fallback ---------------- */
 async function wikiAnswer(rawQuery) {
   const cleaned = (rawQuery || '')
-    .replace(/(إيه|ايه|إيش|هو|هي|يعني|قولي|قوللي|عايز|عاوز|اعرف|أعرف|ممكن|لو سمحت|من فضلك|يا\s?\S+)/g, ' ')
+    .replace(/(جيبلي|هاتلي|وريني|اديني|ابعتلي|إيه|ايه|إيش|هو|هي|يعني|قولي|قوللي|عايز|عاوز|اعرف|أعرف|ممكن|لو سمحت|من فضلك|صور|صورة|فيديوهات|فيديو|حلوة|حلو|شوية|عن|في|من|يا\s?\S+)/g, ' ')
     .replace(/[؟?!.،,]/g, ' ').replace(/\s+/g, ' ').trim();
-  const query = cleaned || rawQuery || 'cat';
+  const queries = [...new Set([cleaned, toEnglishQuery(cleaned), toEnglishQuery(rawQuery || ''), rawQuery || ''].filter(Boolean))];
   const langs = ['ar', 'en'];
   const hits = [];
+  for (const query of queries) {
+  if (hits.length >= 3) break;
   for (const lang of langs) {
     try {
       const u = new URL(`https://${lang}.wikipedia.org/w/api.php`);
@@ -682,6 +691,7 @@ async function wikiAnswer(rawQuery) {
       }
       if (hits.length >= 3) break;
     } catch (e) {}
+  }
   }
   if (!hits.length) {
     return {
