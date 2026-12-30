@@ -116,12 +116,19 @@ function mdToHtml(md) {
 }
 
 /* ---------------- media search (Wikimedia, no key) ---------------- */
-async function getJSON(url, tries = 3) {
+let wikiChain = Promise.resolve();
+function wikiSlot(fn) {
+  const run = wikiChain.then(fn, fn);
+  wikiChain = run.catch(() => {}).then(() => sleep(280));
+  return run;
+}
+
+async function getJSON(url, tries = 4) {
   let lastErr;
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch(url, { credentials: 'omit' });
-      if (r.status === 429) { await sleep(800 * (i + 1)); lastErr = new Error('busy'); continue; }
+      if (r.status === 429 || r.status === 503) { await sleep(700 * (i + 1) + Math.random() * 300); lastErr = new Error('busy'); continue; }
       if (!r.ok) throw new Error('http ' + r.status);
       return await r.json();
     } catch (e) { lastErr = e; await sleep(450 * (i + 1)); }
@@ -129,11 +136,13 @@ async function getJSON(url, tries = 3) {
   throw lastErr || new Error('failed');
 }
 
+const mediaCache = new Map();
+
 async function commonsSearch(query, limit = 36) {
   const url = new URL(REST);
   url.searchParams.set('q', query);
   url.searchParams.set('limit', String(limit));
-  const data = await getJSON(url.toString());
+  const data = await wikiSlot(() => getJSON(url.toString()));
   return (data.pages || []).map(p => p.title).filter(t => t && t.startsWith('File:'));
 }
 
@@ -146,7 +155,7 @@ async function fileInfo(titles, thumbWidth = 640) {
     url.searchParams.set('prop', 'imageinfo'); url.searchParams.set('titles', batch.join('|'));
     url.searchParams.set('iiprop', 'url|mime|size|extmetadata'); url.searchParams.set('iiurlwidth', String(thumbWidth));
     url.searchParams.set('iiextmetadatafilter', 'Artist|LicenseShortName|ImageDescription');
-    const data = await getJSON(url.toString());
+    const data = await wikiSlot(() => getJSON(url.toString()));
     const pages = (data.query && data.query.pages) || {};
     for (const k of Object.keys(pages)) {
       const p = pages[k], info = p.imageinfo && p.imageinfo[0];
@@ -173,6 +182,8 @@ function stripTags(html) {
 }
 
 async function findMedia(kind, query) {
+  const ck = kind + '|' + query.toLowerCase();
+  if (mediaCache.has(ck)) return mediaCache.get(ck);
   try {
     if (kind === 'videos') {
       const [a, b] = await Promise.all([
@@ -190,7 +201,9 @@ async function findMedia(kind, query) {
     }
     const titles = await commonsSearch(query, 36);
     const info = await fileInfo(titles.filter(t => IMG_EXT.test(t)).slice(0, 24));
-    return info.map(i => ({ ...i, kind: 'image' }));
+    const out = info.map(i => ({ ...i, kind: 'image' }));
+    if (out.length) mediaCache.set(ck, out);
+    return out;
   } catch (e) { return []; }
 }
 
@@ -453,11 +466,22 @@ function mediaGrid(items) {
     return wrap;
   }
   const grid = el('div', 'media-grid');
-  items.forEach(item => {
+  items.forEach((item, idx) => {
     const card = el('button', 'mcard');
     card.type = 'button';
     const img = el('img');
-    img.loading = 'lazy'; img.alt = item.name; img.src = item.thumb;
+    img.alt = item.name;
+    img.decoding = 'async';
+    img.loading = idx < 9 ? 'eager' : 'lazy';
+    img.src = item.thumb;
+    // if a thumbnail host refuses the browser, fall back to Commons' own file path redirect
+    img.addEventListener('error', () => {
+      if (img.dataset.retried) { card.classList.add('failed'); img.remove(); return; }
+      img.dataset.retried = '1';
+      const name = (item.title || '').replace(/^File:/, '').replace(/ /g, '_');
+      img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(name) + '?width=640';
+    });
+    img.addEventListener('load', () => { if (img.naturalWidth > 0) card.classList.add('ok'); });
     card.append(img);
     if (item.kind !== 'image') card.append(el('span', 'mbadge', item.kind === 'video' ? 'فيديو' : 'GIF'));
     card.addEventListener('click', () => { buzz(); openSheet(item); });
