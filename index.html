@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>Cats A to Z</title>
+<meta name="description" content="مساعد ذكي بالمصري: يسأل النت ويجيب لك إجابات وصور وفيديوهات حقيقية.">
+<meta name="theme-color" content="#170629">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./icons/apple-touch-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cats A to Z">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <span class="stars"></span>
+  <span class="stars stars-2"></span>
+  <span class="glow glow-1"></span>
+  <span class="glow glow-2"></span>
+</div>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.6 16.6 21 21"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3L8.5 6h7L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.4" r="3.2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.6" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.4"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.6" rx="4.4" ry="3.6"/><circle cx="6.6" cy="9.4" r="1.9"/><circle cx="12" cy="7.4" r="2"/><circle cx="17.4" cy="9.4" r="1.9"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.6" y="5" width="18.8" height="14" rx="3"/><path d="M10.2 9.4 15 12l-4.8 2.6z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.2" width="18" height="15.6" rx="3"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="M4 17.6l4.8-4.6 3.6 3.4 3.2-2.9L20 17"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2.6c3.3 4 5.6 5.8 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.2 1-3.4 2.3-4.5.2 1.6.9 2.4 1.9 2.6.6-2.2 1.4-4.4 1.4-7.7z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8l1.9 5.6 5.6 1.9-5.6 1.9L12 17.8l-1.9-5.6L4.5 10.3l5.6-1.9z"/><path d="M18.6 16.4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M4.6 9.6 5.8 4l3.6 2.4h5.2L18.2 4l1.2 5.6a8 8 0 1 1-14.8 0z"/><circle cx="9.4" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="11.4" r=".9" fill="currentColor" stroke="none"/><path d="M12 14.4v1.2M10 15.8c.6.8 1.3 1.2 2 1.2s1.4-.4 2-1.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9.4 7H17v7.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.4 18.4 12 8.5 18.6z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4 19 4m-3 3 2.2 2.2M13.8 9.2l2.2 2.2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9S14.4 18.4 12 21c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.6h5V7M6.5 7l.8 13.4h9.4L17.5 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.6 9.6 18 19.5 6.6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.8 10.2l6.6 2.9 2.9 6.6z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.8a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.4 6.7"/><path d="M14 10.2a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="./icons/icon-192.png" alt="" width="34" height="34">
+      <span class="brand-name">Cats <em>A to Z</em></span>
+    </div>
+    <div class="top-actions">
+      <button id="installBtn" class="install" hidden type="button">Install</button>
+      <button id="settingsBtn" class="icon-btn ghost" type="button" aria-label="Settings">
+        <svg class="i" aria-hidden="true"><use href="#i-gear"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="chat" id="chat">
+    <section class="welcome" id="welcome">
+      <div class="mascot">
+        <img src="./icons/icon-512.png" alt="Cats A to Z" width="512" height="512">
+        <span class="spark s1">✦</span>
+        <span class="spark s2">✦</span>
+        <span class="spark s3">✧</span>
+      </div>
+      <h1>اسألني أي حاجة، <span>وأنا أدوّر لك في النت</span></h1>
+      <p class="tagline">بالمصري، وبمصادر حقيقية. صور وفيديوهات وإجابات — من غير فصحى.</p>
+      <div class="welcome-chips" id="welcomeChips">
+        <button type="button" data-send="جيبلي صور قطط حلوة">🐱 صور قطط</button>
+        <button type="button" data-send="جيبلي فيديوهات قطط مضحكة">🎬 فيديوهات</button>
+        <button type="button" data-send="إيه أخبار الدنيا النهاردة؟">🌍 أخبار النهاردة</button>
+        <button type="button" data-send="اشرحلي إزاي أظبط ميزانية شهري خطوة بخطوة">🧮 اشرحلي</button>
+      </div>
+    </section>
+
+    <div class="messages" id="messages"></div>
+  </main>
+
+  <div class="dock">
+    <nav class="chips" id="chips" aria-label="أنواع الطلبات">
+      <button class="chip" data-mode="images" type="button"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg>صور</button>
+      <button class="chip" data-mode="videos" type="button"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg>فيديوهات</button>
+      <button class="chip" data-mode="web" type="button"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>اسأل النت</button>
+      <button class="chip" data-mode="gifs" type="button"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>GIFs</button>
+      <button class="chip" data-mode="cats" type="button"><svg class="i" aria-hidden="true"><use href="#i-cat"/></svg>قطط</button>
+    </nav>
+
+    <div class="attach-preview" id="attachPreview" hidden></div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <div class="searchbar">
+        <svg class="i mag" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" name="q" type="text" enterkeyhint="send" placeholder="اسألني أي حاجة…" aria-label="اكتب سؤالك" spellcheck="false">
+        <button class="icon-btn" id="cameraBtn" type="button" aria-label="ابعت صورة أو فيديو">
+          <svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>
+        </button>
+        <button class="icon-btn" id="micBtn" type="button" aria-label="اتكلم">
+          <svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>
+        </button>
+      </div>
+      <button class="go" id="goBtn" type="submit">
+        <svg class="i paw" aria-hidden="true"><use href="#i-paw"/></svg>
+        اسأل
+      </button>
+    </form>
+    <input id="fileInput" type="file" accept="image/*,video/*" hidden>
+  </div>
+</div>
+
+<!-- setup -->
+<div class="overlay" id="setup" hidden>
+  <div class="setup-card">
+    <div class="setup-top">
+      <img src="./icons/icon-192.png" alt="" width="72" height="72">
+      <h2>خطوة واحدة ونبدأ</h2>
+      <p class="setup-ar">عشان أشتغل بأقوى شكل وأبحث لك في النت فعلاً، محتاج مفتاح Gemini من Google AI Studio. المفتاح بيتحفظ على تليفونك بس ومش بيتبعت لأي حد.</p>
+    </div>
+    <a class="setup-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">
+      <svg class="i" aria-hidden="true"><use href="#i-key"/></svg>
+      افتح AI Studio واعمل مفتاح مجاني
+      <svg class="i arw" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+    <label class="field">
+      <span>الصق المفتاح هنا</span>
+      <input id="keyInput" type="password" inputmode="text" autocomplete="off" spellcheck="false" placeholder="AIza…">
+    </label>
+    <button class="go wide" id="saveKeyBtn" type="button">
+      <svg class="i paw" aria-hidden="true"><use href="#i-paw"/></svg>
+      احفظ واختبر
+    </button>
+    <p class="setup-status" id="setupStatus"></p>
+    <button class="ghost-btn" id="skipKeyBtn" type="button">كمّل من غير مفتاح (بحث محدود)</button>
+    <p class="setup-note">من غير مفتاح هقدر أدوّر لك على ويكيبيديا وويكيميديا بس، وهقولك دايماً إن ده وضع محدود.</p>
+  </div>
+</div>
+
+<!-- settings -->
+<div class="overlay sheet-overlay" id="settings" hidden>
+  <div class="panel">
+    <div class="panel-head">
+      <h2>الإعدادات</h2>
+      <button class="icon-btn ghost" type="button" data-close-settings aria-label="Close">
+        <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div>
+          <b>الموديل</b>
+          <small id="modelLabel">—</small>
+        </div>
+        <button class="mini" id="pickModelBtn" type="button">اختار</button>
+      </div>
+      <div class="row">
+        <div>
+          <b>قوة التفكير</b>
+          <small>أعلى = أذكى وأبطأ شوية</small>
+        </div>
+      </div>
+      <div class="seg" id="thinkingSeg">
+        <button type="button" data-th="low">سريع</button>
+        <button type="button" data-th="medium" class="is-on">متوازن</button>
+        <button type="button" data-th="high">أقصى</button>
+      </div>
+      <div class="row">
+        <div>
+          <b>المفتاح</b>
+          <small id="keyLabel">مش متسجل</small>
+        </div>
+        <button class="mini" id="changeKeyBtn" type="button">تغيير</button>
+      </div>
+      <button class="panel-btn danger" id="clearChatBtn" type="button">
+        <svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>
+        امسح المحادثة
+      </button>
+      <p class="panel-note">كل حاجة بتتخزن على تليفونك: المفتاح والمحادثات. مفيش سيرفر في النص.</p>
+    </div>
+  </div>
+</div>
+
+<!-- media lightbox -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-x" type="button" data-close aria-label="Close">
+      <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="sheet-media" id="sheetMedia"></div>
+    <div class="sheet-body">
+      <h2 id="sheetTitle"></h2>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <p class="sheet-meta" id="sheetMeta"></p>
+      <a class="sheet-link" id="sheetLink" target="_blank" rel="noopener">Open on Wikimedia Commons ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
