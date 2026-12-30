@@ -146,7 +146,7 @@ async function commonsSearch(query, limit = 36) {
   return (data.pages || []).map(p => p.title).filter(t => t && t.startsWith('File:'));
 }
 
-async function fileInfo(titles, thumbWidth = 640) {
+async function fileInfo(titles, thumbWidth = 320) {
   const out = [];
   for (let i = 0; i < titles.length; i += 40) {
     const batch = titles.slice(i, i + 40);
@@ -175,6 +175,13 @@ async function fileInfo(titles, thumbWidth = 640) {
   }
   return out;
 }
+function bigThumb(item) {
+  const u = item.thumb || '';
+  const m = u.match(/\/(\d+)px-/);
+  if (m) return u.replace(/\/\d+px-/, '/1280px-');
+  return item.url || u;
+}
+
 function stripTags(html) {
   if (!html) return '';
   const d = document.createElement('div'); d.innerHTML = html;
@@ -191,7 +198,7 @@ async function findMedia(kind, query) {
         commonsSearch(`${query} filemime:video/ogg`, 10).catch(() => [])
       ]);
       const titles = [...new Set([...a, ...b])].filter(t => VID_EXT.test(t)).slice(0, 12);
-      const info = await fileInfo(titles, 720);
+      const info = await fileInfo(titles, 480);
       return info.map(i => ({ ...i, kind: 'video' }));
     }
     if (kind === 'gifs') {
@@ -568,7 +575,7 @@ function openSheet(item) {
     media.append(v);
   } else {
     const img = el('img');
-    img.src = item.kind === 'gif' ? item.url : item.thumb;
+    img.src = item.kind === 'gif' ? item.url : bigThumb(item);
     img.alt = item.name;
     media.append(img);
   }
